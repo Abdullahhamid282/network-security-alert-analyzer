@@ -1,91 +1,94 @@
 # Network Security Alert Analyzer
 
-A Python-based network security log analyzer that detects suspicious network activities using predefined detection rules. This project simulates essential SOC Tier 1 analyst tasks, including alert detection, severity classification, prioritization, source-IP correlation, and investigation report generation.
+A Python-based SOC project that analyzes simulated network security logs, detects suspicious activity using predefined detection rules, prioritizes alerts, and correlates related security events by source IP address.
 
 ## Project Overview
 
-The analyzer processes simulated network security logs in CSV format and identifies potentially suspicious activities. It generates prioritized security alerts and groups related detections by source IP to support investigation.
+The Network Security Alert Analyzer is designed to demonstrate basic Security Operations Center (SOC) workflows. It processes network event data from a CSV file and identifies potentially suspicious activities, helping a security analyst investigate and prioritize alerts.
 
 ## Objectives
 
-- Analyze simulated network security logs.
+- Analyze network security logs using Python.
 - Detect potential port scanning activity.
-- Identify repeated connection attempts.
-- Detect high-severity allowed outbound connections.
-- Assign alert priorities (P1, P2, P3).
-- Correlate multiple alerts by source IP.
+- Identify repeated connection attempts within a five-minute window.
+- Detect high-severity outbound connections that were allowed.
+- Assign alert severity and priority.
+- Correlate related alerts by source IP address.
 - Generate investigation results in CSV format.
+- Produce a SOC alert summary.
 
 ## Technologies Used
 
-- Python 3
-- CSV Module
-- Collections Module (`defaultdict`, `Counter`)
+- Python
+- CSV
+- Collections
+- Datetime
 - Thonny IDE
 - Microsoft Excel
+- Git and GitHub
 
 ## Detection Rules
 
-| Detection Rule | Detection Condition | Severity |
-|---|---|---|
-| Potential Port Scanning | 5 or more unique destination ports from the same source to the same destination | Medium |
-| Repeated Connection Attempts | 5 or more attempts to the same destination IP and port | High |
-| High-Severity Outbound Connection | High-severity outbound connection with an Allowed action | High |
-
-## Alert Prioritization
-
-| Priority | Severity |
-|---|---|
-| P1 | High |
-| P2 | Medium |
-| P3 | Low |
+| Detection Rule | Condition | Severity | Priority |
+|---|---|---|---|
+| Potential Port Scanning | Source IP contacts 5 or more unique destination ports on the same destination IP | Medium | P2 |
+| Repeated Connection Attempts | 5 or more attempts to the same destination IP and port within a rolling 5-minute window | High | P1 |
+| High-Severity Outbound Connection | High-severity outbound connection with action marked as Allowed | High | P1 |
+| Normal Traffic | No detection rule is triggered | Low | P3 |
 
 ## Key Features
 
-1. CSV-based network log ingestion.
-2. Grouping and analysis of network activity.
-3. Rule-based suspicious activity detection.
-4. Severity-based alert prioritization.
-5. Source-IP-based alert correlation.
-6. SOC alert summary statistics.
-7. Automatic CSV investigation report generation.
+- **CSV Log Analysis:** Reads and processes network events from a CSV dataset.
+- **Automated Detection:** Applies predefined rules to identify suspicious activity.
+- **Time-Window Analysis:** Identifies repeated connection attempts within five minutes.
+- **Evidence Extraction:** Displays supporting evidence for detected alerts.
+- **Alert Prioritization:** Assigns P1, P2, and P3 priorities.
+- **Alert Correlation:** Groups related security alerts by source IP address.
+- **SOC Summary:** Displays overall event and alert statistics.
+- **CSV Reporting:** Exports detection results to `results.csv`.
 
-## Sample Analysis Results
+## Project Results
+
+The analyzer was tested against a simulated dataset containing 20 network events.
 
 | Metric | Result |
 |---|---:|
-| Network events analyzed | 20 |
-| Total alerts detected | 5 |
-| High severity alerts | 4 |
-| Medium severity alerts | 1 |
-| Unique suspicious source IPs | 4 |
+| Total Network Events | 20 |
+| Total Alerts Detected | 5 |
+| High Severity Alerts | 4 |
+| Medium Severity Alerts | 1 |
+| Low Severity Alerts | 0 |
+| Unique Suspicious Source IPs | 4 |
 
-## Example: Correlated Security Investigation
+## Screenshots and Demonstration
 
-**Source IP:** `192.168.1.50`
+### 1. Detection Output
 
-The analyzer identified two related detections:
+Displays the detected network security alerts, including source IP addresses, evidence, severity, and priority.
 
-- Potential Port Scanning — Medium (P2)
-- Repeated Connection Attempts — High (P1)
-
-**Total correlated alerts:** 2
-
-This demonstrates how multiple detections from one source IP can be grouped into a single investigation view.
-
-## Screenshots
-
-### Alert Correlation
-![Alert Correlation](screenshots/alert-correlation.png)
-
-### Detection Output
 ![Detection Output](screenshots/detection-output.png)
 
-### Investigation Report — Part 1
-![Investigation Report Part 1](screenshots/investigation-report-1.png)
+### 2. Alert Correlation
 
-### Investigation Report — Part 2
-![Investigation Report Part 2](screenshots/investigation-report-2.png)
+Shows how related alerts are grouped by source IP address to support SOC investigations.
+
+![Alert Correlation](screenshots/alert-correlation.png)
+
+### 3. SOC Alert Summary
+
+Displays the overall analysis statistics, including total events, detected alerts, severity distribution, and suspicious source IPs.
+
+![SOC Alert Summary](screenshots/alert-summary.png)
+
+### 4. Investigation Report
+
+The investigation report documents the executive summary, detection findings, and supporting evidence.
+
+![Investigation Report - Page 1](screenshots/investigation-report-1.png)
+
+![Investigation Report - Page 2](screenshots/investigation-report-2.png)
+
+![Investigation Report - Page 3](screenshots/investigation-report-3.png)
 
 ## Project Structure
 
@@ -93,121 +96,43 @@ This demonstrates how multiple detections from one source IP can be grouped into
 network-security-alert-analyzer/
 │
 ├── analyzer.py
+├── README.md
 ├── sample_network_logs.csv
 ├── detection-rules.md
 ├── investigation-report.md
 ├── results.csv
-├── README.md
 │
 └── screenshots/
-    ├── alert-correlation.png
     ├── detection-output.png
+    ├── alert-correlation.png
+    ├── alert-summary.png
     ├── investigation-report-1.png
-    └── investigation-report-2.png
+    ├── investigation-report-2.png
+    └── investigation-report-3.png
 ```
 
 ## How to Run
 
 1. Install Python 3.
 2. Download or clone this repository.
-3. Keep `analyzer.py` and `sample_network_logs.csv` in the same directory.
-4. Run `analyzer.py` using Python or Thonny.
-5. Review the generated terminal output.
-6. Open `results.csv` to inspect detected alerts.
+3. Keep `analyzer.py` and `sample_network_logs.csv` in the same folder.
+4. Open `analyzer.py` using Thonny or another Python IDE.
+5. Run the program.
+6. Review the detection output and generated `results.csv` file.
 
 ## Limitations
 
-- Uses simulated network log data.
-- Detection is based on predefined rules.
-- Does not perform live network monitoring.
-- Alerts require human investigation before being classified as confirmed incidents.
-- Correlation currently groups alerts by source IP.
+- The project uses a simulated CSV dataset rather than live network traffic.
+- Port scanning detection evaluates unique destination ports across the dataset.
+- Alert correlation is based on source IP addresses.
+- The project does not connect to a live SIEM platform or perform real-time monitoring.
 
 ## Disclaimer
 
-This project is developed for educational purposes using simulated network logs. It does not identify real-world malicious activity or provide threat intelligence. Detection results are indicators that require further investigation.
+This project is developed for educational purposes as part of a cybersecurity and SOC analyst portfolio. All network events and IP addresses in the dataset are simulated and do not represent real-world attacks.
 
 ## Author
 
-Cybersecurity Student | Aspiring SOC Analyst
-Technologies Used
-- Python 3
-- CSV Module
-- Collections Module
-- Thonny IDE
-- Microsoft Excel
+**Cybersecurity Student | Aspiring SOC Analyst**
 
-Detection Rules
-
-| Rule | Detection Condition | Severity |
-|---|---|---|
-| Potential Port Scanning | 5 or more unique destination ports from the same source to the same destination | Medium |
-| Repeated Connection Attempts | 5 or more attempts to the same destination IP and port | High |
-| High-Severity Outbound Connection | High-severity outbound connection with an Allowed action | High |
-
-Alert Prioritization
-
-- P1 — High severity
-- P2 — Medium severity
-- P3 — Low severity
-
-Key Features
-1. Network log ingestion using CSV.
-2. Grouping and analysis of network activity.
-3. Rule-based suspicious activity detection.
-4. Severity-based alert prioritization.
-5. Source-IP-based alert correlation.
-6. SOC alert summary statistics.
-7. Automatic CSV report generation.
-
-Sample Analysis Results
-
-| Metric | Result |
-|---|---:|
-| Network events analyzed | 20 |
-| Total alerts detected | 5 |
-| High severity alerts | 4 |
-| Medium severity alerts | 1 |
-| Unique suspicious source IPs | 4 |
-
-Example Detection
-Source IP: `192.168.1.50`
-
-- Potential Port Scanning — Medium (P2)
-- Repeated Connection Attempts — High (P1)
-- Total correlated alerts: 2
-
-Project Structure
-
-```text
-network-security-alert-analyzer/
-│
-├── analyzer.py
-├── analyzer_backup.py
-├── sample_network_logs.csv
-├── detection-rules.md
-├── investigation-report.md
-├── results.csv
-└── screenshots/
-```
-
-How to Run
-
-1. Install Python 3.
-2. Place `analyzer.py` and `sample_network_logs.csv` in the same folder.
-3. Run `analyzer.py` using Python or Thonny.
-4. Review the terminal output.
-5. Open `results.csv` to inspect detected alerts.
-
-Limitations
-- Uses simulated network log data.
-- Detection is based on predefined rules.
-- Does not perform live network monitoring.
-- Alerts require human investigation before being classified as confirmed incidents.
-- Correlation currently groups alerts by source IP.
-
-Disclaimer
-This project is developed for educational purposes using simulated network logs. It does not identify real-world malicious activity or provide threat intelligence.
-
-Author
-Cybersecurity Student | Aspiring SOC Analyst
+GitHub: [Add your GitHub profile link here]
