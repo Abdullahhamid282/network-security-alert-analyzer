@@ -122,15 +122,24 @@ network-security-alert-analyzer/
 
 ## Limitations
 
-- The project uses a simulated CSV dataset rather than live network traffic.
-- Port scanning detection evaluates unique destination ports across the dataset.
-- Alert correlation is based on source IP addresses.
-- The project does not connect to a live SIEM platform or perform real-time monitoring.
+Although the project demonstrates fundamental SOC analysis and alert investigation techniques, it has some limitations:
 
-## Disclaimer
+- **Simulated Dataset:** The analyzer processes simulated CSV network logs rather than live network traffic.
+- **Port Scanning Detection:** The current rule evaluates unique destination ports across the entire dataset rather than within a specific time window.
+- **Basic Alert Correlation:** Related alerts are grouped primarily by source IP address.
+- **No Live SIEM Integration:** The project does not currently integrate with SIEM platforms such as Splunk or Wazuh.
+- **No Real-Time Monitoring:** Log analysis is performed on a static CSV file rather than continuously monitoring network activity.
 
-This project is developed for educational purposes as part of a cybersecurity and SOC analyst portfolio. All network events and IP addresses in the dataset are simulated and do not represent real-world attacks.
+## Future Improvements
 
+The project can be enhanced with the following features:
+
+- **Real-World Log Integration:** Support network logs from real-world security monitoring environments.
+- **Time-Based Port Scanning Detection:** Implement time-window analysis to identify port scanning patterns more accurately.
+- **Advanced Alert Correlation:** Correlate events using source IPs, destination IPs, timestamps, ports, and other relevant indicators.
+- **SIEM Integration:** Explore integration with platforms such as Splunk or Wazuh.
+- **Interactive Dashboard:** Develop a dashboard to visualize alerts, severity levels, suspicious IP addresses, and investigation statistics.
+- **Automated Investigation:** Introduce additional analysis to help prioritize suspicious activity and support incident investigation.
 ## Author
 
 **Cybersecurity Student | Aspiring SOC Analyst**
