@@ -1,0 +1,6 @@
+Source_IP,Destination_IP,Detection,Evidence,Severity,Priority
+192.168.1.50,10.0.0.10,Repeated Connection Attempts,6 attempts to port 22 within 5 minutes (2026-12-01 09:00:00 to 2026-12-01 09:00:00),High,P1
+192.168.1.60,10.0.0.20,Repeated Connection Attempts,5 attempts to port 22 within 5 minutes (2026-12-01 09:10:00 to 2026-12-01 09:10:00),High,P1
+192.168.1.70,203.0.113.50,High-Severity Outbound Connection,"Destination: 203.0.113.50, Port: 4444",High,P1
+192.168.1.100,198.51.100.25,High-Severity Outbound Connection,"Destination: 198.51.100.25, Port: 8080",High,P1
+192.168.1.50,10.0.0.10,Potential Port Scanning,"6 unique destination ports: 21, 22, 23, 80, 443, 3389",Medium,P2
